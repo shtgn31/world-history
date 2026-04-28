@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>世界の歴史マップ — World History Map</title>
+  <link rel="stylesheet" href="world-history.css">
+</head>
+<body data-theme="light">
+
+  <!-- ============== HEADER ============== -->
+  <header class="app-header">
+    <div class="app-brand">
+      <div class="logo">🌐</div>
+      <div>
+        <h1>世界の歴史マップ</h1>
+        <p class="tagline">人類の歩みを、時代を超えてつなぐ</p>
+      </div>
+    </div>
+
+    <div class="search-bar">
+      <span>🔍</span>
+      <input id="search-input" placeholder="イベント・人物・キーワードを検索（例：ルネサンス、秦の始皇帝、Ottoman Empire）">
+    </div>
+
+    <div class="header-controls">
+      <div class="theme-menu-wrap">
+        <button class="hctrl-chip" id="btn-theme-menu">テーマ <span class="caret">▾</span></button>
+        <div class="theme-dropdown" id="theme-dropdown" hidden></div>
+      </div>
+      <label class="hctrl-toggle">
+        <span>連関表示</span>
+        <div class="toggle-sw" id="toggle-links"></div>
+      </label>
+      <label class="hctrl-toggle">
+        <span>年号表示</span>
+        <div class="toggle-sw" id="toggle-dates"></div>
+      </label>
+      <label class="hctrl-toggle">
+        <span>現在を強調</span>
+        <div class="toggle-sw" id="toggle-highlight"></div>
+      </label>
+      <div class="hctrl-zoom">
+        <button id="zoom-out" title="ズームアウト">−</button>
+        <span id="zoom-pct">100%</span>
+        <button id="zoom-in" title="ズームイン">＋</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============== APP SHELL ============== -->
+  <div class="app-shell">
+
+    <!-- TIMELINE -->
+    <main class="timeline-area">
+      <div class="timeline-wrap" id="timeline-wrap">
+        <div class="timeline-grid" id="timeline-grid"></div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel" id="right-panel">
+      <div class="detail-header">
+        <h2>イベント詳細</h2>
+        <button class="close" id="btn-close-detail" title="閉じる">✕</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </aside>
+
+  </div>
+
+  <!-- BOTTOM LEGEND -->
+  <footer class="app-footer" id="app-footer"></footer>
+
+  <script src="world-history-data.js"></script>
+  <script src="world-history-app.js"></script>
+</body>
+</html>
